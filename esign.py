@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AppleJr E-Sign installer for a-Shell.
+"""Hussien E-Sign installer for a-Shell.
 
 RootShell 1.0.18 turned off WebAssembly, which the RootShell installer runs
 on. a-Shell (App Store) has no sockets for WebAssembly either, but its
@@ -11,7 +11,7 @@ connection, which answers it with Python's sockets and files:
     a-Shell browser  ─ page: shows the installer's own setup page in a frame
         └ Worker     ─ runs esign-full-*.wasm; WASI and rootshell_socket
                        calls → synchronous requests to this program
-    Python (this)    ─ files under ~/Documents/.applejr-esign, sockets
+    Python (this)    ─ files under ~/Documents/.hussien-esign, sockets
 
 The module is the RootShell one, byte for byte (checked by its SHA-256), so
 pairing, Apple sign-in, signing and installing are the same code that runs
@@ -46,7 +46,7 @@ import urllib.request
 
 VERSION = "0.5.13 (45) · a-Shell 13"
 # The installer module, as published for RootShell (set by build-ashell.sh).
-MODULE_URL = "https://applejr.net/sideload/rootshell/esign-full-45-fdc7813f35ec.wasm"
+MODULE_URL = "https://hussien.net/sideload/rootshell/esign-full-45-fdc7813f35ec.wasm"
 MODULE_SHA256 = "fdc7813f35ecdd26aa81a3524dfb60c7fbff720e9705e79e1f7b5de405b38729"
 MODULE_BYTES = 12183379
 
@@ -68,7 +68,7 @@ def documents():
 
 
 ROOT = documents()
-STATE = os.path.join(ROOT, ".applejr-esign")
+STATE = os.path.join(ROOT, ".hussien-esign")
 
 
 def say(text=""):
@@ -386,8 +386,8 @@ def sha256_of(path):
 
 # What `curl … install.sh | sh` installs. esign follows it, so typing esign
 # always installs the latest E-Sign, not the one this esign was made for.
-INSTALLER_URL = "https://applejr.net/sideload/ashell/install.sh"
-HOST_URL = re.compile(r'"(https://applejr\.net/sideload/ashell/esign-\d+-a\d+\.py)"')
+INSTALLER_URL = "https://hussien.net/sideload/ashell/install.sh"
+HOST_URL = re.compile(r'"(https://hussien\.net/sideload/ashell/esign-\d+-a\d+\.py)"')
 HOST_SHA = re.compile(r'"([0-9a-f]{64})"')
 
 
@@ -521,7 +521,7 @@ def fetch_module():
                     break
                 except Exception:
                     if attempt == 2:
-                        raise SystemExit("\n  Could not reach applejr.net. Check your connection and run esign again.")
+                        raise SystemExit("\n  Could not reach hussien.net. Check your connection and run esign again.")
                     time.sleep(2)
             if answer.status == 200:  # no ranges: the whole file came
                 data = data[got:]
@@ -1471,7 +1471,7 @@ def main():
         except OSError:
             say("No log yet.")
         return
-    say("\n  \x1b[1mE-Sign · AppleJr\x1b[0m  " + VERSION)
+    say("\n  \x1b[1mE-Sign · Hussien\x1b[0m  " + VERSION)
     say("  Keep a-Shell open until E-Sign is installed.\n")
     try:
         os.makedirs(STATE, exist_ok=True)
@@ -1497,7 +1497,7 @@ def main():
         say("  On iOS 26 and earlier, iOS has no \"Pair with E-Sign\" in Settings,")
         say("  so E-Sign can't be installed from a-Shell alone. Update iOS,")
         say("  or install E-Sign from a computer with Sideloadly, iLoader or Impactor.")
-        say("  Details: applejr.net/sideload")
+        say("  Details: hussien.net/sideload")
         return
     found = NETWORK.refresh()
     note(NETWORK.describe())
@@ -1561,7 +1561,7 @@ button.plain{background:transparent;color:var(--blue)}
 #sheet ol{text-align:left;margin:0;padding-left:20px;color:var(--dim)}#sheet .hint{margin:0;color:var(--dim);font-size:13px}
 video{position:fixed;width:2px;height:2px;opacity:.02;left:0;top:0;pointer-events:none}
 </style></head><body>
-<header><b>E-Sign · AppleJr</b><span id="status">Starting…</span></header>
+<header><b>E-Sign · Hussien</b><span id="status">Starting…</span></header>
 <main>
 <div class="center" id="loading"><div>Preparing the installer…</div><div class="bar"><i id="meter"></i></div></div>
 <iframe id="frame" hidden title="E-Sign setup"></iframe>
