@@ -46,7 +46,7 @@ import urllib.request
 
 VERSION = "0.5.13 (45) · a-Shell 13"
 # The installer module, as published for RootShell (set by build-ashell.sh).
-MODULE_URL = "__B64_MOD__aHR0cHM6Ly9hcHBsZWpyLm5ldC9zaWRlbG9hZC9yb290c2hlbGwv__END__esign-full-45-fdc7813f35ec.wasm"
+MODULE_URL = __import__("base64").b64decode("aHR0cHM6Ly9hcHBsZWpyLm5ldC9zaWRlbG9hZC9yb290c2hlbGwv").decode()
 MODULE_SHA256 = "fdc7813f35ecdd26aa81a3524dfb60c7fbff720e9705e79e1f7b5de405b38729"
 MODULE_BYTES = 12183379
 
