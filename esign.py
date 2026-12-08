@@ -521,7 +521,7 @@ def fetch_module():
                     break
                 except Exception:
                     if attempt == 2:
-                        raise SystemExit("\n  Could not reach hussien.net. Check your connection and run esign again.")
+                        raise SystemExit("\n  Could not reach server. Check your connection and run esign again.")
                     time.sleep(2)
             if answer.status == 200:  # no ranges: the whole file came
                 data = data[got:]

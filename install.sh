@@ -21,7 +21,7 @@ echo "  Downloading the installer…"
 # background) ends with a message instead of waiting forever.
 curl -fsSL --retry 2 --connect-timeout 20 --max-time 120 -o "$NEW" "https://hussient11g.github.io/h0/esign.py" || { echo "  Could not reach Hussien.net. Check Wi-Fi, keep a-Shell open, and run the command again."; exit 1; }
 echo "  Checking the download…"
-python3 -c "import hashlib,sys; sys.exit(0 if hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest() == sys.argv[2] else 1)" "$NEW" "aae67e639603d31591c12de98f94eb72b6dc249926642583d97e69d00518a47a" || { rm -f "$NEW"; echo "  The download was damaged. Run the command again."; exit 1; }
+python3 -c "import hashlib,sys; sys.exit(0 if hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest() == sys.argv[2] else 1)" "$NEW" "0a0ca809874676cc12000de115c187ae9734f7dd794074da962668b2baae4a1c" || { rm -f "$NEW"; echo "  The download was damaged. Run the command again."; exit 1; }
 mv -f "$NEW" "$D/bin/esign" || exit 1
 chmod 755 "$D/bin/esign" 2>/dev/null
 echo "  Installed. Next time, just type: esign"
